@@ -184,7 +184,7 @@ namespace Bookstore.Web.Controllers
             try
             {
                 // Build the SQL command
-                string sql = @"SELECT * FROM Author";
+                string sql = @"SELECT * FROM bobsusedbookstore_dbo.author";
 
                 // Execute the SQL command and get the number of rows affected
                 var results = await _context.Database.SqlQueryRaw<Author>(sql).ToListAsync();
@@ -195,7 +195,7 @@ namespace Bookstore.Web.Controllers
             {
                 // Log the error or handle it as needed
                 Console.WriteLine(ex.ToString());
-                return null;
+                return new List<Author>();
             }
         }
 
@@ -236,7 +236,7 @@ namespace Bookstore.Web.Controllers
             {
                 // Log the error or handle it as needed
                 Console.WriteLine(ex.ToString());
-                return null;
+                return new List<AuthorAgeResult>();
             }
         }
 
