@@ -57,6 +57,11 @@ namespace Bookstore.Data
 
             modelBuilder.Entity<Order>().HasOne(x => x.Customer).WithMany().OnDelete(DeleteBehavior.Restrict);
 
+            // Configure boolean to numeric conversion for PostgreSQL
+            modelBuilder.Entity<ShoppingCartItem>()
+                .Property(e => e.WantToBuy)
+                .HasConversion<decimal>();
+
             PopulateDatabase(modelBuilder);
 
             base.OnModelCreating(modelBuilder);

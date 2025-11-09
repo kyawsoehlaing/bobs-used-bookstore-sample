@@ -1,4 +1,5 @@
 using Bookstore.Domain.Customers;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Bookstore.Domain.Addresses
 {
