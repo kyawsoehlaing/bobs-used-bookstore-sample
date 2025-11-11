@@ -94,7 +94,7 @@ namespace Bookstore.Web.Startup
                 {
                     Host = dbSecrets.Host,
                     Port = dbSecrets.Port,
-                    Database = "BobsUsedBookStore",
+                    Database = "postgres",
                     Username = dbSecrets.Username,
                     Password = dbSecrets.Password
                 };
