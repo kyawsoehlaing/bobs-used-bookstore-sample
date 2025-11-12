@@ -1,4 +1,4 @@
-﻿using Amazon.Rekognition;
+using Amazon.Rekognition;
 using Amazon.S3;
 using Amazon.SecretsManager.Model;
 using Amazon.SecretsManager;
@@ -89,7 +89,7 @@ namespace Bookstore.Web.Startup
                 });
 
                 // Build PostgreSQL connection string
-                connString = $"Host={dbSecrets.Host};Port={dbSecrets.Port};Database=atx-tgt-5ea16f768634480a8392;Username={dbSecrets.Username};Password={dbSecrets.Password};Timeout=30;CommandTimeout=30;Pooling=true;MinPoolSize=1;MaxPoolSize=100;SSL Mode=Prefer;Trust Server Certificate=true;";
+                connString = $"Host={dbSecrets.Host};Port={dbSecrets.Port};Database=postgres;Username={dbSecrets.Username};Password={dbSecrets.Password};Timeout=30;CommandTimeout=30;Pooling=true;MinPoolSize=1;MaxPoolSize=100;SSL Mode=Prefer;Trust Server Certificate=true;";
             }
             catch (AmazonSecretsManagerException e)
             {
