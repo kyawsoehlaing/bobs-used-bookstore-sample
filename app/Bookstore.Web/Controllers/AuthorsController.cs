@@ -23,7 +23,8 @@ namespace Bookstore.Web.Controllers
         // GET: Authors
         public async Task<IActionResult> Index()
         {
-            return View(await FindAllAuthorsEmbeddedSql());
+            var authors = await FindAllAuthorsEmbeddedSql();
+            return View(authors ?? new List<Author>());
         }
         
         // GET: Authors/Details/5
