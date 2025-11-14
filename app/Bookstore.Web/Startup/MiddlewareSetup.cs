@@ -1,3 +1,4 @@
+using System;
 using Bookstore.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,8 @@ namespace Bookstore.Web.Startup
     {
         public static async Task<WebApplication> ConfigureMiddlewareAsync(this WebApplication app)
         {
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+            
             app.Use((context, next) =>
             {
                 context.Request.Scheme = "https";

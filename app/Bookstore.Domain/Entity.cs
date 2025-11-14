@@ -18,8 +18,6 @@ namespace Bookstore.Domain
         [Column("updatedon")]
         public DateTime UpdatedOn { get; set; } = DateTime.UtcNow;
 
-        [Timestamp]
-        public byte[] RowVersion { get; set; }
 
         public bool IsNewEntity()
         {
