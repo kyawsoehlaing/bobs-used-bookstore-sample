@@ -43,6 +43,9 @@ namespace Bookstore.Domain.Authors
         public short VacationHours { get; set; }
         
         [Required]
+        public bool CurrentFlag { get; set; }
+        
+        [Required]
         public DateTime ModifiedDate { get; set; }
     }
 }

@@ -56,11 +56,12 @@ namespace Bookstore.Web.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("NationalIDNumber,LoginID,JobTitle,BirthDate,MaritalStatus,Gender,HireDate,SalariedFlag,VacationHours,CurrentFlag")] Author author)
+        public async Task<IActionResult> Create([Bind("NationalIDNumber,LoginID,JobTitle,BirthDate,MaritalStatus,Gender,HireDate,VacationHours,CurrentFlag")] Author author)
         {
             if (ModelState.IsValid)
             {
                 author.ModifiedDate = DateTime.Now;
+                author.CurrentFlag = true;
                 _context.Add(author);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
@@ -113,10 +114,10 @@ namespace Bookstore.Web.Controllers
 
             if (author != null)
             {
-                await DeleteAuthorEmbeddedSql(id);
+                _context.Author.Remove(author);
+                await _context.SaveChangesAsync();
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
@@ -139,8 +140,9 @@ namespace Bookstore.Web.Controllers
             {
                 try
                 {
-                    await EditUsingStoredProcedure(author.BusinessEntityID, author.NationalIDNumber, author.BirthDate,
-                        author.MaritalStatus, author.Gender);
+                    author.ModifiedDate = DateTime.Now;
+                    _context.Update(author);
+                    await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
